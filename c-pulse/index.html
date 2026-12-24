@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Variant C — Pulse</title>
+		<link rel="stylesheet" href="../theme.css" />
+		<style>
+			.pu {
+				display: flex;
+				flex-direction: column;
+				height: 100%;
+			}
+			.pu-top {
+				display: flex;
+				align-items: baseline;
+				gap: 8px;
+				font-variant-numeric: tabular-nums;
+			}
+			.pu-big {
+				font-size: 44px;
+				font-weight: 300;
+				letter-spacing: -0.03em;
+				line-height: 0.95;
+			}
+			.pu-big small {
+				font-size: 19px;
+				font-weight: 400;
+				color: var(--widget-muted);
+				letter-spacing: 0;
+			}
+			.pu-sub {
+				font-size: 12px;
+				color: var(--widget-muted);
+			}
+			.bar {
+				height: 5px;
+				border-radius: 999px;
+				background: var(--track);
+				overflow: hidden;
+				margin-top: 7px;
+			}
+			.bar > i {
+				display: block;
+				height: 100%;
+				border-radius: 999px;
+				background: linear-gradient(90deg, #22c55e, #06b6d4);
+				transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+			}
+			.strip {
+				display: flex;
+				gap: 5px;
+				align-items: center;
+			}
+			.strip i {
+				display: block;
+				width: 9px;
+				height: 9px;
+				border-radius: 50%;
+				background: var(--track);
+			}
+			.strip i.on {
+				background: var(--green);
+			}
+			.strip i.today {
+				box-shadow: 0 0 0 2px color-mix(in srgb, var(--green) 30%, transparent);
+			}
+			.chips {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 6px;
+			}
+			.chip {
+				display: inline-flex;
+				align-items: center;
+				gap: 5px;
+				border-radius: 999px;
+				padding: 4px 9px 4px 8px;
+				font-size: 12px;
+				font-weight: 500;
+				background: var(--muted);
+				border: 1px solid transparent;
+				white-space: nowrap;
+			}
+			.chip i {
+				width: 7px;
+				height: 7px;
+				border-radius: 50%;
+				flex: none;
+			}
+			.chip.done {
+				opacity: 0.5;
+			}
+			.chip.done span::after {
+				content: ' ✓';
+			}
+			.chip .frac {
+				color: var(--widget-muted);
+				font-variant-numeric: tabular-nums;
+				font-size: 11px;
+			}
+			.streak {
+				display: inline-flex;
+				align-items: center;
+				gap: 4px;
+				font-size: 11px;
+				font-weight: 600;
+				color: var(--orange);
+				background: color-mix(in srgb, var(--orange) 12%, transparent);
+				border-radius: 999px;
+				padding: 3px 8px;
+				white-space: nowrap;
+			}
+			.pu-foot {
+				margin-top: auto;
+				display: flex;
+				align-items: center;
+				gap: 6px;
+				font-size: 11.5px;
+				color: var(--widget-muted);
+				white-space: nowrap;
+			}
+			.pu-foot b {
+				color: var(--widget-fg);
+				font-weight: 600;
+			}
+			.pu-foot .od {
+				margin-left: auto;
+				color: var(--red);
+				font-weight: 600;
+			}
+			/* small: centre ring */
+			.pu.smallc {
+				align-items: center;
+				text-align: center;
+			}
+			.pu.smallc .smring {
+				position: relative;
+				display: grid;
+				place-items: center;
+				margin: 2px 0 4px;
+			}
+			.pu.smallc .smring .n {
+				position: absolute;
+				font-size: 22px;
+				font-weight: 300;
+				letter-spacing: -0.02em;
+				font-variant-numeric: tabular-nums;
+			}
+			.pu.smallc .smring .n small {
+				font-size: 12px;
+				color: var(--widget-muted);
+			}
+			.pu.smallc .cap {
+				font-size: 11px;
+				color: var(--widget-muted);
+			}
+			.pu.smallc .pu-foot {
+				margin-top: auto;
+				width: 100%;
+				justify-content: center;
+			}
+			/* medium split */
+			.pu-split {
+				display: grid;
+				grid-template-columns: 150px 1fr;
+				gap: 14px;
+				height: 100%;
+			}
+			.pu-left {
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				padding-right: 12px;
+				border-right: 1px solid var(--widget-line);
+			}
+			.pu-right {
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+				min-width: 0;
+			}
+			.pu-right .hd {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 6px;
+			}
+			.pu-right .hd .lbl {
+				font-size: 11px;
+				font-weight: 600;
+				text-transform: uppercase;
+				letter-spacing: 0.06em;
+				color: var(--widget-muted);
+			}
+			.pu-right .pu-foot {
+				margin-top: auto;
+			}
+			.pu-label {
+				font-size: 11px;
+				color: var(--widget-muted);
+				margin: 2px 0 5px;
+			}
+		</style>
+	</head>
+	<body>
+		<header class="vhead">
+			<span class="tag">Variant C</span>
+			<h1>Pulse</h1>
+			<p class="lede">
+				Progress-first and quiet: one light-weight fraction, a hairline progress bar, a 7-day
+				dot strip for momentum, and the habits left as colour-coded chips. The streakiest of the
+				three — it borrows the dot-strip calendar (Grit/Strides) and the streak flame, without
+				turning the widget into a dashboard.
+			</p>
+		</header>
+
+		<section class="block">
+			<h2>On the home screen</h2>
+			<div class="phones">
+				<div class="phone">
+					<div class="screen">
+						<div class="status"><span>9:41</span><span>􀙇 􀙌 􀛨</span></div>
+						<div class="clock"><div class="t">9:41</div><div class="d">Tuesday, 23 December</div></div>
+						<div class="fit small-fit"><div class="w small" data-w="small"></div></div>
+						<div class="wicons">
+							<div class="appicon">Mail<i></i></div>
+							<div class="appicon">Photos<i></i></div>
+							<div class="appicon paced">Paced<i></i></div>
+							<div class="appicon">Maps<i></i></div>
+							<div class="appicon">Notes<i></i></div>
+							<div class="appicon">Music<i></i></div>
+							<div class="appicon">Files<i></i></div>
+							<div class="appicon">Clock<i></i></div>
+						</div>
+						<div class="dock"><i></i><i></i><i></i><i></i></div>
+					</div>
+				</div>
+				<div class="phone">
+					<div class="screen">
+						<div class="status"><span>9:41</span><span>􀙇 􀙌 􀛨</span></div>
+						<div class="clock"><div class="t">9:41</div><div class="d">Tuesday, 23 December</div></div>
+						<div class="fit medium-fit"><div class="w medium" data-w="medium"></div></div>
+						<div class="wicons">
+							<div class="appicon">Mail<i></i></div>
+							<div class="appicon">Photos<i></i></div>
+							<div class="appicon paced">Paced<i></i></div>
+							<div class="appicon">Maps<i></i></div>
+							<div class="appicon">Notes<i></i></div>
+							<div class="appicon">Music<i></i></div>
+							<div class="appicon">Files<i></i></div>
+							<div class="appicon">Clock<i></i></div>
+						</div>
+						<div class="dock"><i></i><i></i><i></i><i></i></div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="block">
+			<h2>Widgets at real size <span class="hint">click a chip to toggle a habit</span></h2>
+			<div class="widgetrow">
+				<figure>
+					<div class="w small" data-w="small"></div>
+					<figcaption>iOS small · 170×170 · ring + caption + next task</figcaption>
+				</figure>
+				<figure>
+					<div class="w medium" data-w="medium"></div>
+					<figcaption>iOS medium · 364×170 · fraction + dot strip | remaining chips</figcaption>
+				</figure>
+				<figure>
+					<div class="w android" data-w="android"></div>
+					<figcaption>Android 4×2 · 320×150</figcaption>
+				</figure>
+			</div>
+			<p class="footnote">
+				Left column is the "how am I doing" half: fraction, hairline bar, seven-day dot strip
+				(filled = every habit done that day, today ringed). Right column is the "what's left"
+				half: remaining habits as chips, done ones drop to 50 % opacity with a ✓ so finishing the
+				day is visible. Streak pill shows the best current streak.
+			</p>
+		</section>
+
+		<section class="block">
+			<h2>Condensed habit components for the app</h2>
+			<div class="comprow">
+				<figure>
+					<span class="chip"><i style="background: var(--cyan)"></i><span>Water</span><span class="frac">2/4</span></span>
+					<figcaption><code>HabitChip</code> — filter / "remaining" chips<br />(also a good active-filter bar)</figcaption>
+				</figure>
+				<figure>
+					<div class="strip"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="today"></i></div>
+					<figcaption><code>HabitDotStrip</code> — 7-day momentum;<br />reusable in habit header &amp; stats</figcaption>
+				</figure>
+				<figure>
+					<span class="streak">🔥 31d</span>
+					<figcaption><code>StreakPill</code> — best current streak</figcaption>
+				</figure>
+				<figure>
+					<div style="width: 180px">
+						<div class="bar"><i style="width: 40%"></i></div>
+					</div>
+					<figcaption><code>ProgressBar</code> — 5 px hairline, gradient 40 %</figcaption>
+				</figure>
+			</div>
+			<p class="footnote">
+				These four are small, composable and useful beyond the widget: the dot strip above a habit
+				list, the chip row as a quick filter, the streak pill on the Today header.
+			</p>
+		</section>
+
+		<script>
+			const svg = (s) => '';
+			const HABITS = [
+				{ id: 'gym', name: 'Gym', color: 'var(--green)', goal: 1, count: 1, streak: 12 },
+				{ id: 'read', name: 'Read', color: 'var(--blue)', goal: 1, count: 0, streak: 4 },
+				{ id: 'journal', name: 'Journal', color: 'var(--purple)', goal: 1, count: 1, streak: 31 },
+				{ id: 'water', name: 'Water', color: 'var(--cyan)', goal: 4, count: 2, streak: 0 },
+				{ id: 'stretch', name: 'Stretch', color: 'var(--orange)', goal: 1, count: 0, streak: 2 }
+			];
+			const WEEK = [1, 1, 0, 1, 0, 0, 2]; // 0 miss, 1 done, 2 = today
+			const TASKS = [
+				{ title: 'Send invoice', due: '09:30', overdue: false },
+				{ title: 'Pay council tax', due: '1d', overdue: true }
+			];
+			const done = (h) => h.count >= h.goal;
+			const counts = () => ({ d: HABITS.filter(done).length, t: HABITS.length });
+			const streak = () => Math.max(...HABITS.map((h) => h.streak));
+			const pct = () => counts().d / counts().t;
+
+			function bar() {
+				return `<div class="bar"><i style="width:${(pct() * 100).toFixed(1)}%"></i></div>`;
+			}
+			function strip() {
+				return `<div class="strip">${WEEK.map((d) => `<i class="${d === 1 ? 'on' : ''} ${d === 2 ? 'today' : ''}"></i>`).join('')}</div>`;
+			}
+			function chips(onlyRemaining = false) {
+				const od = TASKS.filter((t) => t.overdue).length;
+				const odChip = od
+					? `<span class="chip" style="background:color-mix(in srgb, var(--red) 12%, transparent);color:var(--red)"><i style="background:var(--red)"></i><span>${od} overdue</span></span>`
+					: '';
+				const list = onlyRemaining ? HABITS.filter((h) => !done(h)) : HABITS;
+				return `<div class="chips">${odChip}${list.map((h) => {
+					const isDone = done(h);
+					return `<span class="chip ${isDone ? 'done' : ''} clickable" data-h="${h.id}"><i style="background:${h.color}"></i><span>${h.name}</span>${
+						h.goal > 1 ? `<span class="frac">${h.count}/${h.goal}</span>` : ''
+					}</span>`;
+				}).join('')}</div>`;
+			}
+			function foot(compact = false) {
+				const next = TASKS.find((t) => !t.overdue);
+				return `<div class="pu-foot">${compact ? '' : '<span>Next</span>'}<b>${next.title}</b><span>· ${next.due}</span></div>`;
+			}
+
+			function smallHTML() {
+				const c = counts();
+				const r = 34;
+				const circ = 2 * Math.PI * r;
+				const rem = c.t - c.d;
+				return `<div class="pu smallc">
+					<div class="smring" style="width:96px;height:96px">
+						<svg width="96" height="96" style="transform:rotate(-90deg)">
+							<circle cx="48" cy="48" r="${r}" fill="none" stroke="var(--track)" stroke-width="4"/>
+							<circle cx="48" cy="48" r="${r}" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round"
+								stroke-dasharray="${circ * pct()} ${circ}" style="transition:stroke-dasharray 260ms"/>
+						</svg>
+						<span class="n">${c.d}<small>/${c.t}</small></span>
+					</div>
+					<div class="cap">${rem === 0 ? 'All done today' : `${rem} habit${rem === 1 ? '' : 's'} left`}</div>
+					${foot(true)}
+				</div>`;
+			}
+
+			function mediumHTML() {
+				const c = counts();
+				const rem = c.t - c.d;
+				return `<div class="pu-split">
+					<div class="pu-left">
+						<div>
+							<div class="pu-top"><span class="pu-big">${c.d}<small>/${c.t}</small></span></div>
+							${bar()}
+						</div>
+						<div>
+							<div class="pu-label">Last 7 days</div>
+							${strip()}
+						</div>
+					</div>
+					<div class="pu-right">
+						<div class="hd"><span class="lbl">${rem === 0 ? 'All done today' : `${rem} left today`}</span><span class="streak">🔥 ${streak()}d</span></div>
+						${chips()}
+						${foot()}
+					</div>
+				</div>`;
+			}
+			function androidHTML() {
+				const c = counts();
+				const rem = c.t - c.d;
+				return `<div class="pu-split" style="grid-template-columns: 104px 1fr; gap: 10px">
+					<div class="pu-left" style="padding-right: 10px">
+						<div>
+							<div class="pu-top"><span class="pu-big" style="font-size:32px">${c.d}<small>/${c.t}</small></span></div>
+							${bar()}
+						</div>
+						<div><div class="pu-label">Last 7 days</div>${strip()}</div>
+					</div>
+					<div class="pu-right">
+						<div class="hd"><span class="lbl">${rem === 0 ? 'All done' : `${rem} left today`}</span><span class="streak">🔥 ${streak()}d</span></div>
+						${chips(true)}
+						${foot()}
+					</div>
+				</div>`;
+			}
+
+			function render() {
+				document.querySelectorAll('.w[data-w="small"]').forEach((el) => (el.innerHTML = smallHTML()));
+				document.querySelectorAll('.w[data-w="medium"]').forEach((el) => (el.innerHTML = mediumHTML()));
+				document.querySelectorAll('.w[data-w="android"]').forEach((el) => (el.innerHTML = androidHTML()));
+			}
+			document.addEventListener('click', (e) => {
+				const t = e.target.closest('[data-h]');
+				if (!t) return;
+				const h = HABITS.find((x) => x.id === t.dataset.h);
+				h.count = done(h) ? 0 : h.goal;
+				render();
+			});
+			if (new URLSearchParams(location.search).get('dark') === '1')
+				document.documentElement.classList.add('dark');
+			render();
+		</script>
+	</body>
+</html>

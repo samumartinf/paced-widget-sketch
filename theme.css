@@ -1,0 +1,329 @@
+/* Paced widget sketches — shared tokens mirrored from src/app.css + sketch chrome */
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+:root {
+	--bg: #fafafa;
+	--fg: #09090b;
+	--card: #ffffff;
+	--muted: #f4f4f5;
+	--muted-fg: #71717a;
+	--border: #e4e4e7;
+	--radius: 10px;
+
+	--widget-bg: rgba(255, 255, 255, 0.94);
+	--widget-fg: #09090b;
+	--widget-muted: #71717a;
+	--widget-line: rgba(0, 0, 0, 0.08);
+	--track: rgba(0, 0, 0, 0.1);
+
+	--green: #22c55e;
+	--blue: #3b82f6;
+	--purple: #a855f7;
+	--cyan: #06b6d4;
+	--orange: #f59e0b;
+	--red: #ef4444;
+	--accent-1: #7c3aed;
+	--accent-2: #2563eb;
+	color-scheme: light;
+}
+html.dark {
+	--bg: #09090b;
+	--fg: #fafafa;
+	--card: #18181b;
+	--muted: #27272a;
+	--muted-fg: #a1a1aa;
+	--border: #3f3f46;
+
+	--widget-bg: rgba(28, 28, 30, 0.96);
+	--widget-fg: #f5f5f7;
+	--widget-muted: #98989f;
+	--widget-line: rgba(255, 255, 255, 0.1);
+	--track: rgba(255, 255, 255, 0.16);
+	color-scheme: dark;
+}
+body {
+	font-family:
+		-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+		sans-serif;
+	background: var(--bg);
+	color: var(--fg);
+	-webkit-font-smoothing: antialiased;
+	line-height: 1.4;
+	padding: 28px 32px 64px;
+}
+.vhead {
+	max-width: 1120px;
+	margin: 0 auto 26px;
+}
+.tag {
+	display: inline-block;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--accent-1);
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	padding: 3px 10px;
+	background: var(--card);
+}
+.vhead h1 {
+	font-size: 30px;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	margin: 10px 0 6px;
+}
+.lede {
+	color: var(--muted-fg);
+	font-size: 14.5px;
+	max-width: 760px;
+}
+.block {
+	max-width: 1120px;
+	margin: 0 auto 36px;
+}
+.block > h2 {
+	font-size: 13px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.07em;
+	color: var(--muted-fg);
+	margin-bottom: 14px;
+}
+.hint {
+	font-weight: 500;
+	text-transform: none;
+	letter-spacing: 0;
+	opacity: 0.75;
+	margin-left: 8px;
+}
+
+/* phone mock */
+.phones {
+	display: flex;
+	gap: 28px;
+	flex-wrap: wrap;
+	align-items: flex-start;
+}
+.phone {
+	width: 292px;
+	height: 600px;
+	border-radius: 46px;
+	padding: 9px;
+	background: linear-gradient(160deg, #1b1b20, #3a3a44);
+	box-shadow:
+		0 26px 60px rgba(0, 0, 0, 0.28),
+		0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+	flex: none;
+}
+.phone .screen {
+	width: 100%;
+	height: 100%;
+	border-radius: 38px;
+	overflow: hidden;
+	position: relative;
+	background:
+		radial-gradient(120% 80% at 15% 8%, rgba(168, 85, 247, 0.55), transparent 55%),
+		radial-gradient(120% 90% at 95% 90%, rgba(37, 99, 235, 0.55), transparent 55%),
+		linear-gradient(170deg, #101018 0%, #1d1b3a 55%, #0e1a33 100%);
+	color: #fff;
+	padding: 14px 16px;
+}
+.phone .status {
+	display: flex;
+	justify-content: space-between;
+	font-size: 12px;
+	font-weight: 600;
+	opacity: 0.92;
+	margin-bottom: 6px;
+	letter-spacing: 0.01em;
+}
+.phone .clock {
+	text-align: center;
+	margin: 6px 0 16px;
+}
+.phone .clock .t {
+	font-size: 44px;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	line-height: 1;
+	text-shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
+}
+.phone .clock .d {
+	font-size: 13px;
+	opacity: 0.8;
+	margin-top: 4px;
+}
+.phone .wicons {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 14px 12px;
+	margin-top: 18px;
+	justify-items: center;
+}
+.phone .appicon {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	font-size: 9.5px;
+	color: rgba(255, 255, 255, 0.86);
+}
+.phone .appicon i {
+	width: 46px;
+	height: 46px;
+	border-radius: 13px;
+	display: block;
+	background: rgba(255, 255, 255, 0.14);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.phone .appicon.paced i {
+	background: linear-gradient(150deg, #8b5cf6, #3b82f6);
+}
+.dock {
+	position: absolute;
+	left: 18px;
+	right: 18px;
+	bottom: 16px;
+	height: 78px;
+	border-radius: 26px;
+	background: rgba(255, 255, 255, 0.12);
+	backdrop-filter: blur(18px);
+	display: flex;
+	align-items: center;
+	justify-content: space-around;
+	padding: 0 12px;
+}
+.dock i {
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.18);
+}
+.fit {
+	overflow: hidden;
+	position: relative;
+}
+.fit.small-fit {
+	width: 150px;
+	height: 150px;
+}
+.fit.small-fit > .w {
+	transform: scale(0.882);
+	transform-origin: top left;
+}
+.fit.medium-fit {
+	width: 252px;
+	height: 118px;
+}
+.fit.medium-fit > .w {
+	transform: scale(0.692);
+	transform-origin: top left;
+}
+
+/* widget shells */
+.w {
+	position: relative;
+	background: var(--widget-bg);
+	color: var(--widget-fg);
+	border-radius: 24px;
+	padding: 13px 15px;
+	overflow: hidden;
+	user-select: none;
+	box-shadow:
+		0 8px 24px rgba(0, 0, 0, 0.16),
+		0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+	transition: background 200ms ease;
+}
+.w.small {
+	width: 170px;
+	height: 170px;
+}
+.w.medium {
+	width: 364px;
+	height: 170px;
+}
+.w.android {
+	width: 320px;
+	height: 150px;
+	border-radius: 20px;
+}
+.w .clickable {
+	cursor: pointer;
+}
+.widgetrow {
+	display: flex;
+	gap: 26px;
+	flex-wrap: wrap;
+	align-items: flex-end;
+}
+.widgetrow figure {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.widgetrow figcaption {
+	font-size: 12px;
+	color: var(--muted-fg);
+}
+.footnote {
+	font-size: 12.5px;
+	color: var(--muted-fg);
+	margin-top: 12px;
+	max-width: 760px;
+}
+.card {
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: 14px 16px;
+}
+.comprow {
+	display: flex;
+	gap: 24px;
+	flex-wrap: wrap;
+	align-items: flex-end;
+}
+.comprow figure {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+}
+.comprow figcaption {
+	font-size: 11.5px;
+	color: var(--muted-fg);
+	text-align: center;
+}
+code {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 0.92em;
+	background: var(--muted);
+	border-radius: 5px;
+	padding: 1px 5px;
+}
+
+/* Phone widths: the widget sizes are fixed (364px medium) so rows scroll sideways */
+@media (max-width: 760px) {
+	body {
+		padding: 18px 16px 48px;
+	}
+	.vhead h1 {
+		font-size: 24px;
+	}
+	.widgetrow,
+	.phones,
+	.comprow {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		padding-bottom: 10px;
+		-webkit-overflow-scrolling: touch;
+	}
+	.inapp {
+		gap: 18px;
+	}
+}

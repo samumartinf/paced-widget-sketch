@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Variant A — Arc grid</title>
+		<link rel="stylesheet" href="../theme.css" />
+		<style>
+			.ag-head {
+				display: flex;
+				justify-content: space-between;
+				align-items: baseline;
+				font-size: 12px;
+				font-weight: 600;
+				margin-bottom: 8px;
+			}
+			.ag-head .n {
+				color: var(--widget-muted);
+				font-variant-numeric: tabular-nums;
+			}
+			.ag-grid {
+				display: grid;
+				gap: 9px 10px;
+				justify-content: space-between;
+			}
+			.ag-grid.two {
+				grid-template-columns: repeat(2, 1fr);
+				justify-items: center;
+				gap: 8px;
+			}
+			.ag-grid.six {
+				grid-template-columns: repeat(6, 1fr);
+				justify-items: center;
+				gap: 4px;
+			}
+			.ag-grid.five {
+				grid-template-columns: repeat(5, 1fr);
+				justify-items: center;
+				gap: 4px;
+			}
+			.tile {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 4px;
+				min-width: 0;
+			}
+			.tile .ringwrap {
+				position: relative;
+				display: grid;
+				place-items: center;
+			}
+			.tile svg.ring {
+				display: block;
+				transform: rotate(-90deg);
+			}
+			.tile svg.ico {
+				position: absolute;
+				inset: 0;
+				margin: auto;
+			}
+			.tile .lbl {
+				font-size: 10.5px;
+				color: var(--widget-muted);
+				max-width: 52px;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				text-align: center;
+			}
+			.tile.done .lbl {
+				color: var(--widget-fg);
+			}
+			.tile .badge {
+				position: absolute;
+				right: -2px;
+				bottom: -2px;
+				width: 15px;
+				height: 15px;
+				border-radius: 50%;
+				display: grid;
+				place-items: center;
+				color: #fff;
+				font-size: 9px;
+				font-weight: 700;
+				line-height: 1;
+			}
+			.ag-foot {
+				display: flex;
+				align-items: center;
+				gap: 6px;
+				margin-top: 9px;
+				padding-top: 9px;
+				border-top: 1px solid var(--widget-line);
+				font-size: 11.5px;
+				color: var(--widget-muted);
+				white-space: nowrap;
+			}
+			.ag-foot b {
+				color: var(--widget-fg);
+				font-weight: 600;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+			.ag-foot .right {
+				margin-left: auto;
+				color: var(--red);
+				font-weight: 600;
+				font-size: 11px;
+			}
+			/* small: centre the 2×2 grid vertically a jot */
+			.w.small .ag-grid.two {
+				margin-top: 2px;
+			}
+			.compnote {
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+				max-width: 430px;
+				font-size: 13px;
+				color: var(--muted-fg);
+				line-height: 1.5;
+			}
+			.compnote b {
+				color: var(--fg);
+			}
+			.inapp {
+				display: flex;
+				gap: 28px;
+				flex-wrap: wrap;
+				align-items: flex-start;
+			}
+			.inapp .phoneish {
+				width: 300px;
+				border-radius: 20px;
+				border: 1px solid var(--border);
+				background: var(--card);
+				padding: 14px;
+			}
+			.inapp .phoneish .hd {
+				display: flex;
+				justify-content: space-between;
+				font-size: 12px;
+				color: var(--muted-fg);
+				margin-bottom: 10px;
+			}
+			.inapp .phoneish .hd b {
+				color: var(--fg);
+				font-size: 13px;
+			}
+		</style>
+	</head>
+	<body>
+		<header class="vhead">
+			<span class="tag">Variant A</span>
+			<h1>Arc grid</h1>
+			<p class="lede">
+				Tile-first and glanceable. Each habit is one circular tile whose ring is the same
+				segmented completion arc the app already draws — so a habit with a goal of 4 shows four
+				segments. You can see <em>which</em> habits are left without reading a single list row.
+				Borrowed from Streaks' tile grid and the ring-plus-icon widgets in Grit / Me+.
+			</p>
+		</header>
+
+		<section class="block">
+			<h2>On the home screen</h2>
+			<div class="phones">
+				<div class="phone">
+					<div class="screen">
+						<div class="status"><span>9:41</span><span>􀙇 􀙌 􀛨</span></div>
+						<div class="clock"><div class="t">9:41</div><div class="d">Tuesday, 23 December</div></div>
+						<div class="fit small-fit"><div class="w small" data-w="small"></div></div>
+						<div class="wicons">
+							<div class="appicon">Mail<i></i></div>
+							<div class="appicon">Photos<i></i></div>
+							<div class="appicon paced">Paced<i></i></div>
+							<div class="appicon">Maps<i></i></div>
+							<div class="appicon">Notes<i></i></div>
+							<div class="appicon">Music<i></i></div>
+							<div class="appicon">Files<i></i></div>
+							<div class="appicon">Clock<i></i></div>
+						</div>
+						<div class="dock"><i></i><i></i><i></i><i></i></div>
+					</div>
+				</div>
+				<div class="phone">
+					<div class="screen">
+						<div class="status"><span>9:41</span><span>􀙇 􀙌 􀛨</span></div>
+						<div class="clock"><div class="t">9:41</div><div class="d">Tuesday, 23 December</div></div>
+						<div class="fit medium-fit"><div class="w medium" data-w="medium"></div></div>
+						<div class="wicons">
+							<div class="appicon">Mail<i></i></div>
+							<div class="appicon">Photos<i></i></div>
+							<div class="appicon paced">Paced<i></i></div>
+							<div class="appicon">Maps<i></i></div>
+							<div class="appicon">Notes<i></i></div>
+							<div class="appicon">Music<i></i></div>
+							<div class="appicon">Files<i></i></div>
+							<div class="appicon">Clock<i></i></div>
+						</div>
+						<div class="dock"><i></i><i></i><i></i><i></i></div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="block">
+			<h2>Widgets at real size <span class="hint">click a tile to toggle it → ring, count and footer update</span></h2>
+			<div class="widgetrow">
+				<figure>
+					<div class="w small" data-w="small"></div>
+					<figcaption>iOS small · 170×170 · 2×2 tiles, first 4 habits</figcaption>
+				</figure>
+				<figure>
+					<div class="w medium" data-w="medium"></div>
+					<figcaption>iOS medium · 364×170 · up to 6 tiles with labels + next task</figcaption>
+				</figure>
+				<figure>
+					<div class="w android" data-w="android"></div>
+					<figcaption>Android 4×2 · 320×150 · 5 tiles + next task</figcaption>
+				</figure>
+			</div>
+			<p class="footnote">
+				Tile ring = <code>HabitCompletionArc</code> at 44–56 px: one segment per completion, full
+				ring + tinted disc when done. Done tiles get a filled badge in the habit colour and the
+				label goes white/zinc-100; unfinished tiles keep a muted label.
+			</p>
+		</section>
+
+		<section class="block">
+			<h2>Condensed habit components for the app</h2>
+			<div class="inapp">
+				<div class="comprow" id="components"></div>
+				<div class="compnote">
+					<p>
+						<b><code>HabitArcTile</code></b> — icon + segmented arc + optional label. Sizes
+						<code>sm 40</code>, <code>md 48</code> (widget small), <code>lg 56</code> (widget
+						medium) and <code>xl 64</code>.
+					</p>
+					<p>
+						Same token set the app already uses: habit colour for the arc, <code>--track</code>
+						for the unfilled ring, lucide icon inside, 10.5–11 px label under it.
+					</p>
+					<p>
+						In-app it gives the Today screen a second density: a grid of tiles beside the
+						existing rows, for users with 5+ habits who want a dashboard rather than a list
+						(candidate for the widget editor preview too — WYSIWYG).
+					</p>
+				</div>
+				<div class="inapp">
+					<div class="phoneish">
+						<div class="hd"><b>Today</b><span>2 of 5 done</span></div>
+						<div id="inapp-grid" style="display: flex; gap: 14px; flex-wrap: wrap"></div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<script>
+			const ICONS = {
+				gym: '<path d="M6.5 6.5l11 11"/><path d="M3.3 3.3l1.4 1.4"/><path d="M19.3 19.3l1.4 1.4"/><path d="M18 22l4-4"/><path d="M2 6l4-4"/><path d="M3 9.5l6.5-6.5"/><path d="M14.5 21l6.5-6.5"/>',
+				read: '<path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',
+				journal:
+					'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+				water: '<path d="M12 2.7 6.6 8.1a7.6 7.6 0 1 0 10.8 0z"/>',
+				stretch: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+				check: '<path d="M20 6 9 17l-5-5"/>',
+				clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+			};
+			const svg = (paths, size, extra = '') =>
+				`<svg class="ico ${extra}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+
+			const HABITS = [
+				{ id: 'gym', name: 'Gym', icon: 'gym', color: 'var(--green)', goal: 1, count: 1 },
+				{ id: 'read', name: 'Read', icon: 'read', color: 'var(--blue)', goal: 1, count: 0 },
+				{ id: 'journal', name: 'Journal', icon: 'journal', color: 'var(--purple)', goal: 1, count: 1 },
+				{ id: 'water', name: 'Water', icon: 'water', color: 'var(--cyan)', goal: 4, count: 2 },
+				{ id: 'stretch', name: 'Stretch', icon: 'stretch', color: 'var(--orange)', goal: 1, count: 0 }
+			];
+			const TASKS = [
+				{ title: 'Send invoice', due: '09:30', overdue: false },
+				{ title: 'Book dentist', due: '18:00', overdue: false },
+				{ title: 'Pay council tax', due: '1d', overdue: true }
+			];
+			const done = (h) => h.count >= h.goal;
+
+			function ringSVG(h, size, stroke) {
+				const r = (size - stroke) / 2;
+				const c = 2 * Math.PI * r;
+				const pct = Math.min(1, h.count / h.goal);
+				const isDone = done(h);
+				return `
+				<div class="ringwrap" style="width:${size}px;height:${size}px">
+					<svg class="ring" width="${size}" height="${size}">
+						<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="${
+							isDone ? h.color : 'transparent'
+						}" fill-opacity="${isDone ? 0.14 : 0}" stroke="var(--track)" stroke-width="${stroke}"/>
+						${
+							pct > 0
+								? `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${h.color}"
+									stroke-width="${stroke}" stroke-linecap="round"
+									stroke-dasharray="${c * pct} ${c}"/>`
+								: ''
+						}
+					</svg>
+					${svg(ICONS[h.icon], Math.round(size * 0.44))}
+					${isDone ? `<span class="badge" style="background:${h.color}">${svg(ICONS.check, 9)}</span>` : ''}
+				</div>`;
+			}
+
+			function tileHTML(h, size, stroke, label) {
+				return `<div class="tile ${done(h) ? 'done' : ''} clickable" data-h="${h.id}" title="${h.name} · ${h.count}/${h.goal}">
+					${ringSVG(h, size, stroke)}
+					${label ? `<span class="lbl">${h.name}</span>` : ''}
+				</div>`;
+			}
+
+			function headHTML() {
+				return `<div class="ag-head"><span>Today</span><span class="n">${counts().done}/${counts().total}</span></div>`;
+			}
+			function counts() {
+				return { done: HABITS.filter(done).length, total: HABITS.length };
+			}
+			function footHTML() {
+				const next = TASKS.find((t) => !t.overdue);
+				const od = TASKS.filter((t) => t.overdue).length;
+				return `<div class="ag-foot">${svg(ICONS.clock, 13)}<b>${next.title}</b><span>${next.due}</span>${
+					od ? `<span class="right">${od} overdue</span>` : ''
+				}</div>`;
+			}
+
+			function render() {
+				document.querySelectorAll('.w[data-w="small"]').forEach((el) => {
+					el.innerHTML = `${headHTML()}<div class="ag-grid two">${HABITS.slice(0, 4)
+						.map((h) => tileHTML(h, 44, 4.5, false))
+						.join('')}</div>`;
+				});
+				document.querySelectorAll('.w[data-w="medium"]').forEach((el) => {
+					el.innerHTML = `${headHTML()}<div class="ag-grid six">${HABITS.slice(0, 6)
+						.map((h) => tileHTML(h, 50, 5, true))
+						.join('')}</div>${footHTML()}`;
+				});
+				document.querySelectorAll('.w[data-w="android"]').forEach((el) => {
+					el.innerHTML = `${headHTML()}<div class="ag-grid five">${HABITS.slice(0, 5)
+						.map((h) => tileHTML(h, 42, 4.5, true))
+						.join('')}</div>${footHTML()}`;
+				});
+				const comp = document.getElementById('components');
+				if (comp) {
+					comp.innerHTML = [
+						['HabitArcTile sm · 40', tileHTML(HABITS[0], 40, 4, false)],
+						['md · 48', tileHTML(HABITS[1], 48, 4.5, false)],
+						['lg · 56 + label', tileHTML(HABITS[2], 56, 5, true)],
+						['xl · 64 + label', tileHTML(HABITS[3], 64, 5.5, true)]
+					]
+						.map(([cap, html]) => `<figure>${html}<figcaption>${cap}</figcaption></figure>`)
+						.join('');
+				}
+				const inapp = document.getElementById('inapp-grid');
+				if (inapp) {
+					inapp.innerHTML = HABITS.map((h) => tileHTML(h, 48, 4.5, true)).join('');
+				}
+			}
+
+			document.addEventListener('click', (e) => {
+				const t = e.target.closest('[data-h]');
+				if (!t) return;
+				const h = HABITS.find((x) => x.id === t.dataset.h);
+				if (!h) return;
+				h.count = done(h) ? 0 : h.goal;
+				render();
+			});
+
+			const dark = new URLSearchParams(location.search).get('dark') === '1';
+			if (dark) document.documentElement.classList.add('dark');
+			render();
+		</script>
+	</body>
+</html>

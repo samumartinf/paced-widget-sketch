@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Paced — widget sketches</title>
+		<style>
+			* {
+				box-sizing: border-box;
+			}
+			html,
+			body {
+				margin: 0;
+				height: 100%;
+				font-family:
+					-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue',
+					Arial, sans-serif;
+			}
+			body {
+				display: flex;
+				flex-direction: column;
+				background: #fafafa;
+				color: #09090b;
+			}
+			body.dark {
+				background: #09090b;
+				color: #fafafa;
+			}
+			.bar {
+				display: flex;
+				align-items: center;
+				gap: 14px;
+				padding: 10px 16px;
+				border-bottom: 1px solid #e4e4e7;
+				background: #ffffff;
+				flex: none;
+			}
+			body.dark .bar {
+				border-color: #27272a;
+				background: #18181b;
+			}
+			.bar .brand {
+				font-size: 13px;
+				font-weight: 600;
+				letter-spacing: -0.01em;
+				white-space: nowrap;
+			}
+			.bar .brand span {
+				opacity: 0.45;
+				font-weight: 400;
+			}
+			.tabs {
+				display: flex;
+				gap: 6px;
+				margin-left: 8px;
+			}
+			.tab {
+				border: 1px solid #e4e4e7;
+				background: #fff;
+				color: #09090b;
+				border-radius: 999px;
+				padding: 6px 12px;
+				font-size: 12.5px;
+				font-weight: 500;
+				cursor: pointer;
+				white-space: nowrap;
+			}
+			body.dark .tab {
+				border-color: #3f3f46;
+				background: #18181b;
+				color: #fafafa;
+			}
+			.tab[aria-selected='true'] {
+				background: #09090b;
+				color: #fafafa;
+				border-color: #09090b;
+			}
+			body.dark .tab[aria-selected='true'] {
+				background: #fafafa;
+				color: #09090b;
+				border-color: #fafafa;
+			}
+			.bar .spacer {
+				flex: 1;
+			}
+			.dark-toggle {
+				border: 1px solid #e4e4e7;
+				background: #fff;
+				color: #09090b;
+				border-radius: 999px;
+				padding: 6px 12px;
+				font-size: 12.5px;
+				font-weight: 500;
+				cursor: pointer;
+			}
+			body.dark .dark-toggle {
+				border-color: #3f3f46;
+				background: #18181b;
+				color: #fafafa;
+			}
+			iframe {
+				flex: 1;
+				width: 100%;
+				border: 0;
+				display: block;
+			}
+			@media (max-width: 720px) {
+				.bar .brand span {
+					display: none;
+				}
+				.tab {
+					padding: 6px 9px;
+					font-size: 12px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="bar">
+			<div class="brand">Paced widgets <span>· 3 directions, same data</span></div>
+			<div class="tabs" role="tablist">
+				<button class="tab" role="tab" data-v="a-arc-grid" aria-selected="true">A · Arc grid</button>
+				<button class="tab" role="tab" data-v="b-checklist" aria-selected="false">B · Checklist</button>
+				<button class="tab" role="tab" data-v="c-pulse" aria-selected="false">C · Pulse</button>
+			</div>
+			<div class="spacer"></div>
+			<button class="dark-toggle" id="darkBtn" type="button">Dark</button>
+		</div>
+		<iframe id="view" title="Widget variant"></iframe>
+
+		<script>
+			let variant = 'a-arc-grid';
+			let dark = new URLSearchParams(location.search).get('dark') === '1';
+			const view = document.getElementById('view');
+			const tabs = [...document.querySelectorAll('.tab')];
+			const darkBtn = document.getElementById('darkBtn');
+
+			function load() {
+				view.src = `${variant}/index.html?dark=${dark ? '1' : '0'}`;
+				document.body.classList.toggle('dark', !!dark);
+				tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.v === variant)));
+				darkBtn.textContent = dark ? 'Light' : 'Dark';
+			}
+			tabs.forEach((t) =>
+				t.addEventListener('click', () => {
+					variant = t.dataset.v;
+					load();
+				})
+			);
+			darkBtn.addEventListener('click', () => {
+				dark = !dark;
+				load();
+			});
+			load();
+		</script>
+	</body>
+</html>
